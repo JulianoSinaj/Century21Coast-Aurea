@@ -1,0 +1,261 @@
+@import "@glidejs/glide/dist/css/glide.core.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   Theme variables — design-system-century21.md §1.1 (light / dark)
+   ===================================================================== */
+body {
+  --black-shade: #000000;
+  --text-black: #000000;
+  --black-shade-gold: #000000;
+  --white-shade-97: #f7f7f8;
+  --white-shade-95: #f4f4f6;
+  --white-shade-91: #c4c4c5;
+  --gold-shade-90: #ede9de;
+  --gold-shade-97: #faf8f5;
+  --grey-shade-15: #252526;
+  --grey-shade-50: #808285;
+  --grey-shade-60: #97999b;
+  --grey-shade-64: #beaf87; /* (sic) — gold on the live site */
+  --gray-shade-08: #ffffff;
+  --white-to-black: #ffffff;
+  --white-to-gray-10: #ffffff;
+  --white-shade-99-to-gray-08: #fcfcfd;
+  --gold-shade-99: #fdfdfc;
+  --grey-08-to-white: #121212;
+  --gold-shade-75-contact: #d2c8ac;
+}
+
+body.dark {
+  --black-shade: #ffffff;
+  --text-black: #ffffff;
+  --black-shade-gold: #beaf87;
+  --white-shade-97: black;
+  --white-shade-95: #252526;
+  --gold-shade-90: #252526;
+  --grey-shade-15: #beaf87;
+  --grey-shade-50: #ffffff;
+  --grey-shade-60: #414042;
+  --gray-shade-08: #121212;
+  --white-to-black: #000000;
+  --white-to-gray-10: #252526;
+  --white-shade-99-to-gray-08: #121212;
+  --gold-shade-99: #1a191a;
+  --grey-08-to-white: #ffffff;
+  --gold-shade-75-contact: #252526;
+}
+
+/* =====================================================================
+   Base — typography scale (§1.2 / §6.3)
+   ===================================================================== */
+@layer base {
+  body {
+    background: var(--white-shade-97);
+    color: var(--text-black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, .heading-1 { font-size: 32px; line-height: 40px; }
+  h2, .heading-2 { font-size: 28px; line-height: 36px; }
+  h3, .heading-3 { font-size: 28px; line-height: 36px; }
+  h4, .heading-4 { font-size: 24px; line-height: 26px; }
+  h5, .heading-5 { font-size: 20px; line-height: 20px; }
+  h6, .heading-6 { font-size: 18px; line-height: 20px; }
+
+  @media (min-width: 1024px) {
+    h1, .heading-1 { font-size: 56px; line-height: 66px; }
+    h2, .heading-2 { font-size: 40px; line-height: 50px; }
+    h3, .heading-3 { font-size: 32px; line-height: 40px; }
+    h4, .heading-4 { font-size: 32px; line-height: 36px; }
+    h5, .heading-5 { font-size: 23px; line-height: 25px; }
+    h6, .heading-6 { font-size: 17px; line-height: 20px; }
+  }
+
+  @media (min-width: 1440px) {
+    h1, .heading-1 { font-size: 64px; line-height: 76px; }
+    h2, .heading-2 { font-size: 56px; line-height: 66px; }
+    h3, .heading-3 { font-size: 48px; line-height: 56px; }
+    h4, .heading-4 { font-size: 40px; line-height: 46px; }
+    h5, .heading-5 { font-size: 28px; line-height: 32px; }
+    h6, .heading-6 { font-size: 20px; line-height: 24px; }
+  }
+
+  /* numeric inputs — spinners hidden (§3.4) */
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+/* =====================================================================
+   Components
+   ===================================================================== */
+@layer components {
+  /* the live site neutralises the container max-widths (§1.3) */
+  .container { max-width: none; }
+
+  .heading-0 { font-size: 46px; line-height: 46px; }
+  @media (min-width: 1024px) { .heading-0 { font-size: 72px; line-height: 72px; } }
+  @media (min-width: 1440px) { .heading-0 { font-size: 96px; line-height: 96px; } }
+
+  .paragraph-1 { font-size: 16px; line-height: 18px; }
+  .paragraph-2 { font-size: 14px; line-height: 16px; }
+  .paragraph-3 { font-size: 11px; line-height: 13px; }
+  @media (min-width: 1024px) {
+    .paragraph-1 { font-size: 18px; line-height: 20px; }
+    .paragraph-2 { font-size: 16px; line-height: 18px; }
+    .paragraph-3 { font-size: 13px; line-height: 15px; }
+  }
+
+  .stroke-text {
+    color: transparent;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: var(--gold-shade-90);
+  }
+  .stroke-text-dark {
+    color: transparent;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #414042;
+  }
+
+  /* ----- Hero (§2.2) ----- */
+  @media (min-width: 660px) {
+    .homepage_entry-section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 40%;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(rgba(0, 0, 0, 0) 10%, rgba(0, 0, 0, 0.5) 35%, rgb(0, 0, 0) 100%);
+    }
+  }
+  .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .hp-input {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border: 1px solid #252526;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ----- Diagonal cut: CSS border triangle, not clip-path (§2.3) ----- */
+  .diag-cut {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 70px solid transparent;
+    border-bottom: 90px solid var(--white-shade-97);
+  }
+  @media (min-width: 640px) {
+    .diag-cut { border-left-width: 110px; border-bottom-width: 110px; }
+  }
+
+  /* ----- Menu drawer (§2.1c) ----- */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    transition: all 300ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .menu-inactive { opacity: 0; z-index: -100; pointer-events: none; }
+  .menu-active { opacity: 1; z-index: 100; }
+  .menu-content {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: #1a191a;
+    padding: 24px;
+    transition: transform 300ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  @media (min-width: 769px) {
+    .menu-content { width: 400px; padding: 48px 24px; }
+  }
+  .menu-inactive .menu-content { transform: translateX(100%); }
+  .menu-active .menu-content { transform: translateX(0); }
+  .stop-scrolling { height: 100vh; overflow: hidden; }
+
+  /* ----- Slider bullets (§2.5 / §3.3) ----- */
+  .c21-bullet {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: #d9d9d9;
+    transition: all 0.4s ease;
+  }
+  .c21-bullet.glide__bullet--active {
+    width: 2rem;
+    background: #beaf87;
+    box-shadow: 0 0 1px 3px rgba(223, 217, 200, 0.6);
+  }
+  .button-shadow { box-shadow: 0 0 1px 2px rgba(190, 175, 135, 0.6); }
+  .button-shadow-active { box-shadow: 0 0 1px 3px rgba(223, 217, 200, 0.6); }
+  .card-shadow { box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.06); }
+  .city-card-shadow { box-shadow: 48px 58px 44px 0 rgba(0, 0, 0, 0.09); }
+
+  /* ----- Social icons (§2.1a / §3.3) ----- */
+  .social-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-link:hover,
+  .social-link:focus-visible { background: #beaf87; border-color: #beaf87; }
+
+  /* ----- City links in the map section (§2.6) ----- */
+  .city-link { background: #414042; border-left: 3px solid #c9bd9c; }
+  .active-city { background: #beaf87; color: #fff; }
+  .selected-city { fill: #beaf87; }
+
+  /* ----- Mobile "Filtra" panel (§3.4 / §4) ----- */
+  .advanced-filters-mobile {
+    transform: scale(0);
+    opacity: 0;
+    transform-origin: 62% -50px;
+    transition: transform 400ms ease-in-out, opacity 400ms ease-in-out;
+  }
+  .advanced-filters-mobile.is-open { transform: scale(1); opacity: 1; }
+
+  /* ----- Select2-equivalent chips (§3.4) ----- */
+  .zone-chip { background: none; color: #beaf87; border: 1px solid #beaf87; }
+
+  /* ----- Radio option (§3.4) ----- */
+  .radio-option:has(input:checked) { background: #a19276; font-weight: 600; }
+
+  /* ----- Price (§1.2) ----- */
+  .price-secondary { font-weight: 500; font-size: 0.8em; opacity: 0.75; margin-top: 2px; }
+
+  /* ----- Decorative footer strip (§2.13, stands in for footer.png) ----- */
+  .footer-strip {
+    background-color: #141415;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cg fill='none' stroke='%23BEAF87' stroke-width='1'%3E%3Cpath d='M0 25 25 0 50 25 25 50Z'/%3E%3Cpath d='M12.5 25 25 12.5 37.5 25 25 37.5Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: contain;
+  }
+
+  /* ----- Testimonials (§2.12) ----- */
+  .testimonial-slide .t-line { background-color: #97999b; transition: background-color 300ms; }
+  .testimonial-slide .t-name {
+    color: #808285;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .testimonial-slide.is-active .t-line { background-color: var(--black-shade-gold); }
+  .testimonial-slide.is-active .t-name { color: var(--text-black); }
+  body.dark .testimonial-slide:not(.is-active) .t-name { color: #808285; }
+}
